@@ -1,0 +1,80 @@
+<img src="img/grabadora.png" width="72" alt="">
+
+# Grabadora Moderna
+
+Alternativa gratis a la Grabadora de sonidos de Windows, para Windows 10 y 11 de 64 bits. En español y sin publicidad.
+
+**[Descargar la última versión](https://github.com/EsqueletonBX/Grabadora-Moderna/releases/latest/download/GrabadoraModerna-Instalador.exe)** | [Versiones anteriores](../../releases) | [Página](https://esqueletonbx.github.io/grabadora-de-sonido.html)
+
+![Grabadora Moderna reproduciendo una grabación, con la onda y dos marcas](img/grab1.webp)
+
+Con onda en vivo, marcas y recorte, sin tener que abrir otro programa para editar.
+
+## Qué hace
+
+- **El sonido de la PC.** Graba lo que se escucha en los parlantes, solo o junto con el micrófono.
+- **Recortar.** Conservás una parte o la quitás, en una copia o sobre la original.
+- **Cinco formatos.** M4A, MP3, WMA, FLAC y WAV, y podés exportar de uno a otro.
+- **Velocidad.** De 0,5x a 3x sin que cambie el tono de la voz.
+- **Si se corta la luz.** La grabación se recupera la próxima vez que lo abrís.
+- **Desde cualquier programa.** Con Ctrl+Alt+G empieza y termina de grabar, aunque esté minimizada.
+
+![Pantalla para elegir entre micrófono, sonido de la PC o los dos juntos](img/grab2.webp)
+
+Elegís qué grabar y probás el micrófono antes de empezar.
+
+![Recorte de una grabación arrastrando los bordes](img/grab3.webp)
+
+Para recortar, arrastrás los bordes. La rueda del mouse acerca la onda.
+
+## Cómo se instala
+
+1. Descargá `GrabadoraModerna-Instalador.exe`.
+2. Abrilo y tocá **Instalar**. No pide permisos de administrador.
+
+Está hecho en AutoHotkey 2.0.35 y compilado a .exe: no hace falta tener AutoHotkey.
+
+## Preguntas frecuentes
+
+**¿Dónde se guardan las grabaciones?**
+
+En Documentos, dentro de «Grabaciones de sonido». La carpeta se cambia en Ajustes, y desinstalar el programa no las borra.
+
+**Al grabar los dos juntos se escucha eco**
+
+Usá auriculares. Sin ellos, el micrófono también toma lo que sale por los parlantes.
+
+**¿Necesito instalar AutoHotkey?**
+
+No. Los programas están hechos con AutoHotkey 2.0.35 y compilados a .exe, así que funcionan solos.
+
+**El navegador o Windows me muestra una advertencia**
+
+Pasa con programas nuevos que no tienen una firma digital paga. En Edge, abrí los tres puntos de la descarga y elegí «Conservar». Si aparece «Windows protegió su PC», tocá «Más información» y «Ejecutar de todas formas». Hacelo solo si lo bajaste de esta página o de los repositorios de EsqueletonBX en GitHub.
+
+**¿Cómo se actualizan?**
+
+Buscan solos si hay una versión nueva y te avisan. La instalás cuando quieras, desde Ajustes, con un botón. Ahí también elegís cada cuánto se busca: cada vez que lo abrís, cada hora, una vez por día, una vez por semana o nunca. Si tenés una versión anterior a Calculadora 2.2.2, Bloc 1.4.2 o Grabadora 1.1.2 y dice que la descarga llegó incompleta, bajá el instalador de esta página y abrilo encima: se arregla solo esa vez.
+
+**¿Qué datos envían?**
+
+Ninguno tuyo. Solo se conectan para ver si hay una versión nueva y, en la calculadora, para traer las cotizaciones.
+
+**¿Qué necesito para usarlos?**
+
+Windows 10 u 11 de 64 bits. Se instalan solo para tu usuario y no piden permisos de administrador.
+
+**¿Combinan con rustyfiles?**
+
+Sí, tienen un estilo parecido y se elige en Ajustes, con los mismos nombres. Son proyectos distintos: rustyfiles lo hace otro autor.
+
+**¿Cómo los desinstalo?**
+
+Como cualquier otro: Configuración, Aplicaciones, Aplicaciones instaladas.
+
+## Los otros programas
+
+- [Calculadora Moderna](https://github.com/EsqueletonBX/Calculadora-Moderna): alternativa a la Calculadora de Windows
+- [Bloc Moderno](https://github.com/EsqueletonBX/Bloc-Moderno): alternativa al Bloc de notas de Windows
+
+Hecho por EsqueletonBX.
