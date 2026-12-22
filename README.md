@@ -2,7 +2,7 @@
 
 # Grabadora Moderna
 
-Alternativa gratis a la Grabadora de sonidos de Windows, para Windows 10 y 11 de 64 bits. En español y sin publicidad.
+Alternativa gratis a la Grabadora de sonidos de Windows, para Windows 10 y 11 de 64 bits. En español e inglés y sin publicidad.
 
 **[Descargar la última versión](https://github.com/EsqueletonBX/Grabadora-Moderna/releases/latest/download/GrabadoraModerna-Instalador.exe)** | [Versiones anteriores](../../releases) | [Página](https://esqueletonbxapp.netlify.app/grabadora-de-sonido.html)
 
@@ -34,7 +34,7 @@ Para recortar, arrastrás los bordes. La rueda del mouse acerca la onda.
 
 Es liviano: abierto y sin usar, ocupa unos 15 MB de memoria.
 
-Está hecho en AutoHotkey 2.0.35 y compilado a .exe: no hace falta tener AutoHotkey.
+Está hecho en AutoHotkey 2.0.35 y compilado a .exe: no hace falta tener AutoHotkey instalado.
 
 ## Preguntas frecuentes
 
@@ -56,7 +56,7 @@ Pasa con programas nuevos que no tienen una firma digital paga. En Edge, abrí l
 
 **¿Cómo se actualizan?**
 
-Buscan solos si hay una versión nueva y te avisan. La instalás cuando quieras, desde Ajustes, con un botón. Ahí también elegís cada cuánto se busca: cada vez que lo abrís, cada hora, una vez por día, una vez por semana o nunca. Si tenés una versión anterior a Calculadora 2.2.2, Bloc 1.4.2 o Grabadora 1.1.2 y dice que la descarga llegó incompleta, bajá el instalador de esta página y abrilo encima: se arregla solo esa vez.
+Cada vez que los abrís se fijan si hay una versión nueva y te avisan. La instalás cuando quieras, con un botón. En Ajustes podés cambiar cada cuánto se busca: cada hora, una vez por día, una vez por semana o nunca. Si tenés una versión anterior a Calculadora 2.2.2, Bloc 1.4.2 o Grabadora 1.1.2 y dice que la descarga llegó incompleta, bajá el instalador de esta página y abrilo encima: se arregla solo esa vez.
 
 **¿Qué datos envían?**
 
@@ -64,7 +64,7 @@ Ninguno tuyo. Solo se conectan para ver si hay una versión nueva y, en la calcu
 
 **¿Consumen mucha memoria?**
 
-No. Abiertos y sin usar, la Calculadora Moderna ocupa unos 8 MB de memoria, la Grabadora Moderna unos 15 MB y el Bloc Moderno unos 17 MB, con menos del 1 % del procesador. Medido en una PC con un Intel N95; con archivos grandes o grabando, usan algo más.
+No. Abiertos y sin usar, la Calculadora Moderna y Ejecutar Moderno ocupan unos 8 MB de memoria cada uno, la Grabadora Moderna unos 15 MB y el Bloc Moderno unos 17 MB, con menos del 1 % del procesador. Medido en una PC con un Intel N95; con archivos grandes o grabando, usan algo más.
 
 **¿Qué necesito para usarlos?**
 
@@ -82,5 +82,6 @@ Como cualquier otro: Configuración, Aplicaciones, Aplicaciones instaladas.
 
 - [Calculadora Moderna](https://github.com/EsqueletonBX/Calculadora-Moderna): alternativa a la Calculadora de Windows
 - [Bloc Moderno](https://github.com/EsqueletonBX/Bloc-Moderno): alternativa al Bloc de notas de Windows
+- [Ejecutar Moderno](https://github.com/EsqueletonBX/Ejecutar-Moderno): alternativa al Ejecutar de Windows
 
 Hecho por EsqueletonBX.
