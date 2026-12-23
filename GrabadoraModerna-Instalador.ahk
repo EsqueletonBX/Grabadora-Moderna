@@ -5,7 +5,7 @@
 ;@Ahk2Exe-SetDescription Instalador de Grabadora Moderna
 ;@Ahk2Exe-SetCompanyName EsqueletonBX
 ;@Ahk2Exe-SetCopyright © 2026 EsqueletonBX
-;@Ahk2Exe-SetVersion 1.1.7
+;@Ahk2Exe-SetVersion 1.3.0
 ;@Ahk2Exe-SetMainIcon GrabadoraModerna.ico
 ; ══════════════════════════════════════════════════════════════════════
 ;  INSTALADOR DE GRABADORA MODERNA  ·  AutoHotkey v2.0.35
@@ -23,7 +23,7 @@
 
 ; ── Datos del programa: para otra app alcanza con cambiar esto y el FileInstall de Copia() ──
 global APP := "Grabadora Moderna"
-global VERSION := "1.1.7"                  ; subila en cada versión nueva, igual que arriba
+global VERSION := "1.3.0"                  ; subila en cada versión nueva, igual que arriba
 global EDITOR := "EsqueletonBX"
 global CLAVE := "GrabadoraModerna"         ; nombre interno: no lo cambies entre versiones
 global EXE := "GrabadoraModerna.exe"
@@ -34,6 +34,9 @@ global REG_APP := "HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\" CL
 global REG_INICIO := "HKCU\Software\Microsoft\Windows\CurrentVersion\Run"
 global ACCESO_MENU := A_Programs "\" APP ".lnk", ACCESO_ESCR := A_Desktop "\" APP ".lnk"
 
+; el instalador sale en el idioma de Windows: español si Windows está en español, si no en inglés
+global INGLES := (DllCall("GetUserDefaultUILanguage", "ushort") & 0x3FF) != 0x0A
+Tx(es, en) => INGLES ? en : es
 silencioso := false, abrir := false, quitar := A_ScriptName = "Desinstalar.exe"
 for a in A_Args {
     if (a = "/silencioso")
@@ -117,7 +120,7 @@ Copia(destino) {
         } catch Error as e
             Sleep(200)
     }
-    throw Error("No se pudo copiar el programa. Cerrá la grabadora e intentá de nuevo")
+    throw Error(Tx("No se pudo copiar el programa. Cerrá la grabadora e intentá de nuevo", "Couldn't copy the program. Close the recorder and try again"))
 }
 
 ; ══════════════════════════ DESINSTALAR ═══════════════════════════════
@@ -136,7 +139,7 @@ Desinstala(borraDatos) {
                     Sleep(200)
             }
     if FileExist(CARPETA "\" EXE)
-        throw Error("No se pudo borrar el programa. Cerrá la grabadora e intentá de nuevo")
+        throw Error(Tx("No se pudo borrar el programa. Cerrá la grabadora e intentá de nuevo", "Couldn't delete the program. Close the recorder and try again"))
     if borraDatos
         for f in ["config.ini", "datos.txt", "errores.txt", "temp\*.*"]
             try FileDelete(DATOS "\" f)
@@ -178,7 +181,7 @@ class Ventana {
     static Abre(quitar) {
         this.anterior := RegRead(REG_APP, "DisplayVersion", "")
         this.quitar := quitar
-        g := this.g := Gui("-MinimizeBox -MaximizeBox", quitar ? "Desinstalar " APP : "Instalar " APP)
+        g := this.g := Gui("-MinimizeBox -MaximizeBox", quitar ? Tx("Desinstalar ", "Uninstall ") APP : Tx("Instalar ", "Install ") APP)
         g.BackColor := "202020", g.MarginX := 0, g.MarginY := 0
         for q in [[20, 1], [33, 2], [35, 0x202020]]         ; barra oscura, esquinas redondeadas, mismo color
             try DllCall("dwmapi\DwmSetWindowAttribute", "ptr", g.Hwnd, "int", q[1], "int*", q[2], "int", 4)
@@ -262,23 +265,23 @@ class Ventana {
     }
     static PantInicio() {
         a := this.anterior, n := a = "" ? 0 : VerCompare(VERSION, a)
-        this.sub.Value := "Versión " VERSION (a != "" && n ? "   ·   instalada: " a : "")
-        this.men.Value := a = "" ? "Se instala solo para tu usuario y no necesita permisos de administrador."
-            : n > 0 ? "Se va a actualizar. Tus grabaciones y tus ajustes se conservan."
-            : n = 0 ? "Esta versión ya está instalada. Podés volver a instalarla o quitarla."
-            : "Tenés instalada una versión más nueva que esta."
-        this.Pon(this.c1, "Crear un acceso directo en el escritorio", a = "" || FileExist(ACCESO_ESCR) != "")
-        this.PonB(this.pri, a = "" ? "Instalar" : n > 0 ? "Actualizar" : n = 0 ? "Reinstalar" : "Instalar igual", (*) => this.Hace())
+        this.sub.Value := Tx("Versión ", "Version ") VERSION (a != "" && n ? Tx("   ·   instalada: ", "   ·   installed: ") a : "")
+        this.men.Value := a = "" ? Tx("Se instala solo para tu usuario y no necesita permisos de administrador.", "It installs only for your user and doesn't need administrator rights.")
+            : n > 0 ? Tx("Se va a actualizar. Tus grabaciones y tus ajustes se conservan.", "It will be updated. Your recordings and settings are kept.")
+            : n = 0 ? Tx("Esta versión ya está instalada. Podés volver a instalarla o quitarla.", "This version is already installed. You can reinstall or remove it.")
+            : Tx("Tenés instalada una versión más nueva que esta.", "You have a newer version installed than this one.")
+        this.Pon(this.c1, Tx("Crear un acceso directo en el escritorio", "Create a desktop shortcut"), a = "" || FileExist(ACCESO_ESCR) != "")
+        this.PonB(this.pri, a = "" ? Tx("Instalar", "Install") : n > 0 ? Tx("Actualizar", "Update") : n = 0 ? Tx("Reinstalar", "Reinstall") : Tx("Instalar igual", "Install anyway"), (*) => this.Hace())
         if (a = "")
-            this.PonB(this.sec, "Cancelar", (*) => ExitApp())
+            this.PonB(this.sec, Tx("Cancelar", "Cancel"), (*) => ExitApp())
         else
-            this.PonB(this.sec, "Desinstalar", (*) => (this.quitar := true, this.PantQuitar()))
+            this.PonB(this.sec, Tx("Desinstalar", "Uninstall"), (*) => (this.quitar := true, this.PantQuitar()))
     }
     static PantQuitar() {
-        this.sub.Value := "Desinstalar"
-        this.men.Value := "Se van a quitar el programa y sus accesos directos. Tus grabaciones no se borran."
-        this.Pon(this.c1, "Borrar también mis ajustes y las marcas", 0)
-        this.PonB(this.pri, "Desinstalar", (*) => this.Hace()), this.PonB(this.sec, "Cancelar", (*) => ExitApp())
+        this.sub.Value := Tx("Desinstalar", "Uninstall")
+        this.men.Value := Tx("Se van a quitar el programa y sus accesos directos. Tus grabaciones no se borran.", "The program and its shortcuts will be removed. Your recordings are not deleted.")
+        this.Pon(this.c1, Tx("Borrar también mis ajustes y las marcas", "Also delete my settings and markers"), 0)
+        this.PonB(this.pri, Tx("Desinstalar", "Uninstall"), (*) => this.Hace()), this.PonB(this.sec, Tx("Cancelar", "Cancel"), (*) => ExitApp())
     }
     static AbreApp() {
         static abriendo := false
@@ -287,7 +290,7 @@ class Ventana {
         abriendo := true
         try Run('"' CARPETA "\" EXE '"', CARPETA, , &pid)
         catch {
-            abriendo := false, this.men.Value := "No se pudo abrir. Probá desde el menú Inicio."
+            abriendo := false, this.men.Value := Tx("No se pudo abrir. Probá desde el menú Inicio.", "Couldn't open it. Try from the Start menu.")
             return
         }
         ; el instalador le cede el foco y recién se cierra cuando la grabadora ya está adelante
@@ -302,7 +305,7 @@ class Ventana {
     static Hace() {
         q := this.quitar, op1 := this.c1.c.Value
         this.Pon(this.c1, "", 0), this.PonB(this.pri, "", (*) => 0), this.PonB(this.sec, "", (*) => 0)
-        this.men.Value := q ? "Desinstalando…" : "Instalando…", this.barra.Value := 15, this.barra.Visible := true
+        this.men.Value := q ? Tx("Desinstalando…", "Uninstalling…") : Tx("Instalando…", "Installing…"), this.barra.Value := 15, this.barra.Visible := true
         Sleep(150)
         try {
             if q
@@ -311,7 +314,7 @@ class Ventana {
                 Instala(op1)
         } catch Error as e {
             this.barra.Visible := false, this.men.Value := e.Message
-            this.PonB(this.pri, "Reintentar", (*) => this.Hace()), this.PonB(this.sec, "Cerrar", (*) => ExitApp())
+            this.PonB(this.pri, Tx("Reintentar", "Try again"), (*) => this.Hace()), this.PonB(this.sec, Tx("Cerrar", "Close"), (*) => ExitApp())
             this.c1.c.Value := op1
             return
         }
@@ -319,12 +322,12 @@ class Ventana {
             this.barra.Value := 15 + A_Index * 5, Sleep(15)
         this.barra.Visible := false
         if q
-            this.sub.Value := "Desinstalada", this.men.Value := "Listo, se quitó de tu equipo." (op1 ? "" : " Tus grabaciones siguen en su carpeta.")
+            this.sub.Value := Tx("Desinstalada", "Uninstalled"), this.men.Value := Tx("Listo, se quitó de tu equipo.", "Done, it was removed from your computer.") (op1 ? "" : Tx(" Tus grabaciones siguen en su carpeta.", " Your recordings are still in their folder."))
         else {
-            this.sub.Value := "Versión " VERSION, this.men.Value := "Listo. La encontrás en el menú Inicio como «" APP "»."
-            this.PonB(this.sec, "Cerrar", (*) => ExitApp()), this.PonB(this.pri, "Abrir", (*) => this.AbreApp())
+            this.sub.Value := Tx("Versión ", "Version ") VERSION, this.men.Value := Tx("Listo. La encontrás en el menú Inicio como «", "Done. You'll find it in the Start menu as “") APP Tx("».", "”.")
+            this.PonB(this.sec, Tx("Cerrar", "Close"), (*) => ExitApp()), this.PonB(this.pri, Tx("Abrir", "Open"), (*) => this.AbreApp())
             return
         }
-        this.PonB(this.pri, "Cerrar", (*) => ExitApp())
+        this.PonB(this.pri, Tx("Cerrar", "Close"), (*) => ExitApp())
     }
 }
