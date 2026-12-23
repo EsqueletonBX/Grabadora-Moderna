@@ -84,4 +84,4 @@ Como cualquier otro: Configuración, Aplicaciones, Aplicaciones instaladas.
 - [Bloc Moderno](https://github.com/EsqueletonBX/Bloc-Moderno): alternativa al Bloc de notas de Windows
 - [Ejecutar Moderno](https://github.com/EsqueletonBX/Ejecutar-Moderno): alternativa al Ejecutar de Windows
 
-Hecho por EsqueletonBX.
+Hecho por mi (EsqueletonBX).
